@@ -1,0 +1,3 @@
+# Checksummed by lockfile.json: keep LF on every OS so Windows and CI hash the same bytes.
+pom.xml text eol=lf
+lockfile.json text eol=lf

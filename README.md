@@ -38,6 +38,29 @@ confirm both matrix legs are green before starting the next change. This keeps
 incomplete work safe to integrate when it is protected by a disabled feature
 flag.
 
+## Dependency lockfile
+
+`lockfile.json` records the exact version and SHA-256 checksum of every direct
+and transitive dependency and Maven plugin. The
+[maven-lockfile](https://github.com/chains-project/maven-lockfile) plugin
+validates it during every build (at the `compile` phase, so `mvn test` and CI
+both check it). If a resolved artifact doesn't match, the build fails. This
+catches a dependency that was changed without updating the lockfile, or a jar
+that was tampered with. Validation needs network access, so it fails under
+`mvn -o` (offline).
+
+After adding, removing, or upgrading a dependency in `pom.xml`, regenerate the
+lockfile and commit both files together:
+
+```bash
+mvn io.github.chains-project:maven-lockfile:5.19.1:generate -DincludeEnvironment=false -DlockfileVersion=2
+```
+
+`-DincludeEnvironment=false` leaves out the local OS and Java version, which
+would otherwise fail validation on CI's Linux, Java 17 and Java 21 runs. The
+lockfile also checksums `pom.xml`, so `.gitattributes` keeps that file (and
+the lockfile) on LF line endings on every OS.
+
 1. **Get the code** (skip if you already have it):
 
    ```bash

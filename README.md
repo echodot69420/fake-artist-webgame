@@ -68,6 +68,19 @@ Started FakeArtistApplication in ... seconds
 Then open <http://127.0.0.1:8000> in a browser. Restart the application after
 code changes.
 
+By default the server listens on `127.0.0.1:8000`, so only this machine can
+reach it. Both settings live in `src/main/resources/application.properties`
+and can be overridden at launch without editing it:
+
+| Setting | Default | Override |
+| ------- | ------- | -------- |
+| `server.address` | `127.0.0.1` (this machine only) | `--server.address=0.0.0.0` (all network interfaces) |
+| `server.port` | `8000` | `--server.port=9000` |
+
+Environment variables work too (`SERVER_ADDRESS`, `SERVER_PORT`). A
+command-line argument wins over an environment variable, which wins over the
+properties file.
+
 **Stop the server** with `Ctrl+C` in the terminal.
 
 ### Verify it's running
@@ -80,24 +93,33 @@ Or open the interactive API docs at <http://127.0.0.1:8000/docs>.
 
 ### Play a quick round
 
-1. On one machine, open <http://127.0.0.1:8000>, enter a **username** and a
+1. Open <http://127.0.0.1:8000>, enter a **username** and a
    **theme** (1–20 characters), and click **Host a game**. Note the 4-letter code.
-2. On another machine or browser window, open the same address, enter a
-   **username** and the **code**, then click **Join**.
+2. In another browser window (or on another device; see below), open the same
+   address, enter a **username** and the **code**, then click **Join**.
 3. Both players land in the lobby at `/lobby` with a live player list.
    Everyone stays connected via the WebSocket described below.
 
-> To let players on *other* devices connect, run the server on
-> `0.0.0.0` instead of `127.0.0.1` and have them visit
-> `http://<your-local-IP>:8000`. The homepage builds its WebSocket URL from
-> the page host, so no other changes are needed.
+> To let players on *other* devices connect, start the server listening on
+> every network interface:
+>
+> ```bash
+> java -jar target/fake-artist-1.0.0.jar --server.address=0.0.0.0
+> ```
+>
+> Then have them visit `http://<your-local-IP>:8000`. Anyone on your network
+> can reach the server while it runs this way, so stop it when you're done.
+> On Windows, allow Java through Windows Defender Firewall if prompted. The
+> homepage builds its WebSocket URL from the page host, so no other changes
+> are needed.
 
 ### Troubleshooting
 
 | Problem | Fix |
 | ------- | --- |
 | `mvn` is not recognized | Install Maven and ensure it is on `PATH`. |
-| `Address already in use` (port 8000) | Another process has the port: stop it, or configure a different Spring Boot port. |
+| `Address already in use` (port 8000) | Another process has the port: stop it, or start with `--server.port=<other port>`. |
+| Other devices can't connect | Start with `--server.address=0.0.0.0` (the default only accepts this machine), check that the firewall allows Java, and use this machine's local IP, not `127.0.0.1`. |
 | Page loads but the lobby says "Connecting…" | Make sure you're opening `http://127.0.0.1:8000/lobby` through the server, not `lobby.html` as a local file — the WebSocket URL is derived from the page host. |
 | Players disappear after ~15 s | Expected: the server drops silent connections. Check the browser console for WebSocket errors. |
 | "Game not found" when joining | The server restarted, which wipes all games (state is in memory). Host a new one.

@@ -112,7 +112,11 @@ properties file.
 curl http://127.0.0.1:8000/health   # should return {"status":"ok",...}
 ```
 
-Or open the interactive API docs at <http://127.0.0.1:8000/docs>.
+Or open the interactive API docs (Swagger UI) at <http://127.0.0.1:8000/docs>.
+They are generated from the controllers by [springdoc-openapi](https://springdoc.org/),
+and the raw OpenAPI 3 spec is at <http://127.0.0.1:8000/v3/api-docs>. Swagger UI
+covers the HTTP endpoints only; the WebSocket protocol is documented
+[below](#websocket-wslobby).
 
 ### Play a quick round
 

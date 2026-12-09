@@ -1,4 +1,6 @@
-# SDEV-3310 — Fake Artist Goes to New York
+# Fake Artist Goes to New York
+
+[![Java CI](https://github.com/echodot69420/fake-artist-webgame/actions/workflows/ci.yml/badge.svg)](https://github.com/echodot69420/fake-artist-webgame/actions/workflows/ci.yml)
 
 A party drawing game for 3–10 players, built with **Spring Boot** and vanilla HTML/CSS/JS.
 One player gets the same secret theme as everyone else — except the fake artist,
@@ -7,6 +9,23 @@ who is faking it.
 ## Setup
 
 **Prerequisites:** Java 17+ and Maven. Check with `java --version` and `mvn --version`.
+
+1. **Get the code** (skip if you already have it):
+
+   ```bash
+   git clone https://github.com/echodot69420/fake-artist-webgame.git
+   cd fake-artist-webgame
+   ```
+
+2. **Build the application:**
+
+   ```bash
+   mvn clean package
+   ```
+
+   This downloads the Spring Boot and WebSocket dependencies through Maven.
+
+## Testing
 
 To run the fast unit tests (`*Test` classes):
 
@@ -27,6 +46,21 @@ when it maps to none. Run one requirement's tests with `mvn verify -Dgroups=FR-1
 [Playwright](https://playwright.dev/java/). The first run downloads the browser (about 150 MB).
 Skip them with `mvn verify -DexcludedGroups=browser`, and skip the timing test with
 `-DexcludedGroups=performance`.
+
+### What the tests cover
+
+| Layer | Classes | What they check |
+| ----- | ------- | --------------- |
+| Unit (`*Test`) | `GameControllerTest`, `LobbyHandler*Test`, `errors/*Test` | Game rules, WebSocket message handling, kick, start, and topic logic, and error mapping, with mocks and no Spring context |
+| Integration (`*IT`) | `GameApiIT`, `GameApiErrorIT`, `FeatureFlagsIT` | The real HTTP API running in Spring: success paths, every error code, and feature flags |
+| Browser (`*PageIT`) | `HomePageIT`, `LobbyPageIT` | The real pages in headless Chromium through Playwright |
+| Performance | `HostEndpointPerformanceIT` | `/host` responds in under 500 ms (NFR-11) |
+
+Input validation is tested with **equivalence partitioning** and **boundary
+value analysis**. For example, `GameApiErrorIT` checks usernames of 16
+characters (accepted) and 17 (rejected), and themes of 20 and 21 characters.
+[requirements-traceability.md](requirements-traceability.md) maps every
+requirement in [requirements.md](requirements.md) to the tests that verify it.
 
 ## Continuous integration workflow
 
@@ -61,22 +95,11 @@ would otherwise fail validation on CI's Linux, Java 17 and Java 21 runs. The
 lockfile also checksums `pom.xml`, so `.gitattributes` keeps that file (and
 the lockfile) on LF line endings on every OS.
 
-1. **Get the code** (skip if you already have it):
-
-   ```bash
-   git clone <repo-url>
-   cd SDEV-Project
-   ```
-
-2. **Build the application:**
-
-   ```bash
-   mvn clean package
-   ```
-
-   This downloads the Spring Boot and WebSocket dependencies through Maven.
-
 ## Launch
+
+Run this from the repository root. The server reads `index.html` and
+`lobby.html` from the current directory, so launching it from another folder
+leaves the pages unavailable.
 
 ```bash
 java -jar target/fake-artist-1.0.0.jar
@@ -88,8 +111,8 @@ You should see:
 Started FakeArtistApplication in ... seconds
 ```
 
-Then open <http://127.0.0.1:8000> in a browser. Restart the application after
-code changes.
+Then open <http://127.0.0.1:8000> in a browser. After code changes, stop the
+server, rebuild with `mvn clean package`, and launch it again.
 
 By default the server listens on `127.0.0.1:8000`, so only this machine can
 reach it. Both settings live in `src/main/resources/application.properties`
@@ -149,8 +172,8 @@ covers the HTTP endpoints only; the WebSocket protocol is documented
 | Other devices can't connect | Start with `--server.address=0.0.0.0` (the default only accepts this machine), check that the firewall allows Java, and use this machine's local IP, not `127.0.0.1`. |
 | Page loads but the lobby says "Connecting…" | Make sure you're opening `http://127.0.0.1:8000/lobby` through the server, not `lobby.html` as a local file — the WebSocket URL is derived from the page host. |
 | Players disappear after ~15 s | Expected: the server drops silent connections. Check the browser console for WebSocket errors. |
-| "Game not found" when joining | The server restarted, which wipes all games (state is in memory). Host a new one.
-| Console fills with `GET /health … 404` every 30 s | Local tooling (e.g. OpenCode) probing port 8000, which is also vLLM's default. `GET /health` now answers `200` and those lines are filtered out of the access log. |
+| "Game not found" when joining | The server restarted, which wipes all games (state is in memory). Host a new one. |
+| Console fills with `GET /health … 404` every 30 s | Local tooling (e.g. OpenCode) probing port 8000, which is also vLLM's default. `GET /health` now answers `200`, so the probes no longer fail. |
 
 ## Pages
 
@@ -158,39 +181,35 @@ covers the HTTP endpoints only; the WebSocket protocol is documented
 | --------- | ------------- | --------------------------------------------------- |
 | `/`       | `index.html`  | Homepage: username, theme, host/join form           |
 | `/lobby`  | `lobby.html`  | Lobby: game code, theme, live player list           |
+| `/docs`   | generated by springdoc | Interactive API docs (Swagger UI) for the HTTP endpoints |
 
 The homepage stores the session (`code`, `player_id`, `username`, `theme`) in
 `sessionStorage` and redirects to `/lobby`, which opens the WebSocket below.
 
 ## HTTP API
 
-| Method | Path            | Body                                    | Returns                     |
-| ------ | --------------- | --------------------------------------- | --------------------------- |
-| POST   | `/host`         | `{username, theme}`                     | New `Game` (creator is host) |
-| POST   | `/connect`      | `{username, code}`                      | Updated `Game`              |
-| POST   | `/quit`         | `{code, player_id}`                     | Remaining players, or deletion |
-| GET    | `/game/{code}`  | —                                       | Current game state          |
-| GET    | `/health`       | —                                       | `{"status": "ok", ...}`     |
-| GET    | `/models`       | —                                       | Empty OpenAI-style model list |
+| Method | Path            | Body                                    | Returns                                                                                              |
+| ------ | --------------- | --------------------------------------- |------------------------------------------------------------------------------------------------------|
+| POST   | `/host`         | `{username, theme}`                     | New `Game` (creator is host)                                                                         |
+| POST   | `/connect`      | `{username, code}`                      | Updated `Game`                                                                                       |
+| POST   | `/quit`         | `{code, player_id}`                     | Remaining players, or deletion                                                                       |
+| GET    | `/game/{code}`  | —                                       | Current game state                                                                                   |
+| GET    | `/health`       | —                                       | `{"status": "ok", ...}`                                                                              |
+| GET    | `/models`       | —                                       | Empty OpenAI-style model list - exists to stop errors on my machine, should be removed in the future |
 
 - **Username:** 1–16 alphanumeric characters, unique per game.
 - **Theme:** 1–20 characters, chosen by the host.
 - **Code:** 4 characters from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`
   (no `I`, `O`, `0`, `1`), case-insensitive on connect.
 
-Errors: `404` game/player not found · `409` game full, already started, or
-username taken · `422` invalid username, theme, or code.
+Every error response has the body `{"code", "detail"}`, where `code` is a
+stable error name and `detail` is a readable message. The full list of error
+codes, with the HTTP status and message for each, is in
+[`ErrorCode.java`](src/main/java/com/github/echodot69420/fakeartist/errors/ErrorCode.java).
 
-### Health and quiet logging
+### Health check
 
-`GET /health` returns `200 {"status": "ok", "service", "games", "players"}` —
-useful for `curl` checks and for local tooling that probes port 8000 (that
-port is also vLLM's default, so tools like OpenCode poll `/health` every
-30 seconds; once it answers they follow up with `GET /models`, which returns
-an empty list so nothing gets registered).
-
-Those probe requests are answered normally by Spring Boot, so nothing needs to
-be registered in the model picker.
+`GET /health` returns `200 {"status": "ok", "service", "games", "players"}`.
 
 ## WebSocket: `/ws/lobby`
 
@@ -207,9 +226,13 @@ ws://127.0.0.1:8000/ws/lobby?code=ABCD&player_id=...
 | client → server | `{"type": "quit"}` — leave the game      |
 | client → server | `{"type": "start"}` — host opens topic selection (requires 3+ players) |
 | client → server | `{"type": "topic", "value": "..."}` — player submits a topic |
-| server → client | `{"type": "players", code, theme, players, started, game_exists}"` |
+| client → server | `{"type": "kick", "player_id": "..."}` — host removes a player (requires the kick-player flag) |
+| server → client | `{"type": "players", code, theme, players, started, collecting_topics, kick_enabled, game_exists}` |
 | server → client | `{"type": "topic_prompt", "theme", "submitted", "total"}` — opens topic selection |
 | server → client | `{"type": "topic_progress", "submitted", "total"}` — topic response count |
+| server → client | `{"type": "player_popup", "message"}` — private role or topic at round start |
+| server → client | `{"type": "round_results", "message"}` — round results (requires the round-results flag) |
+| server → client | `{"type": "error", "code", "detail"}` — a client message was rejected |
 | server → client | `{"type": "pong"}` — heartbeat reply     |
 | server → client | `{"type": "bye", "reason", "game_exists"}` — being disconnected |
 
@@ -230,10 +253,16 @@ player list. Closing the tab or losing the network triggers the same cleanup.
 ## Project layout
 
 ```
-pom.xml         Maven build and Spring Boot dependencies
-src/main/java/  Spring Boot app: static pages, lobby HTTP API, WebSocket
-index.html      Homepage (host/join form with theme field)
-lobby.html      Lobby page (live connection + player list)
+pom.xml                        Maven build and Spring Boot dependencies
+lockfile.json                  Pinned dependency versions and checksums
+src/main/java/                 Spring Boot app: static pages, lobby HTTP API, WebSocket
+src/main/resources/            application.properties (port, address, feature flags)
+src/test/java/                 Unit, integration, browser, and performance tests
+.github/workflows/ci.yml       GitHub Actions: build and test on Java 17 and 21
+index.html                     Homepage (host/join form with theme field)
+lobby.html                     Lobby page (live connection + player list)
+requirements.md                Functional and non-functional requirements
+requirements-traceability.md   Requirement-to-test mapping
 ```
 
 [Project requirements](requirements.md)
@@ -248,15 +277,15 @@ without changing the normal game flow. The current flags are
 `fakeartist.features.kick-player=false` in
 `src/main/resources/application.properties`.
 
-To enable it for a local run without editing or committing configuration, pass
+To enable a flag for a local run without editing or committing configuration, pass
 the property on the command line:
 
 ```bash
 java -jar target/fake-artist-1.0.0.jar --fakeartist.features.round-results=true
 ```
 
-The kick-player flag gates an incomplete, server-authorized host kick flow.
-It remains disabled by default; enable it locally with:
+The kick-player flag gates the host kick flow (FR-16), which is implemented
+and tested but disabled by default. Enable it locally with:
 
 ```bash
 java -jar target/fake-artist-1.0.0.jar --fakeartist.features.kick-player=true

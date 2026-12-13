@@ -1207,6 +1207,204 @@
       "boms": []
     },
     {
+      "artifact": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator@3.5.6",
+      "scope": "compile",
+      "selectedVersion": "3.5.6",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/io.micrometer/micrometer-jakarta9@1.15.4",
+          "scope": "compile",
+          "selectedVersion": "1.15.4",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/io.micrometer/micrometer-commons@1.15.4",
+              "scope": "compile",
+              "selectedVersion": "1.15.4",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/io.micrometer/micrometer-core@1.15.4",
+              "scope": "compile",
+              "selectedVersion": "1.15.4",
+              "included": true,
+              "children": [
+                {
+                  "artifact": "pkg:maven/io.micrometer/micrometer-commons@1.15.4",
+                  "scope": "compile",
+                  "selectedVersion": "1.15.4",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                },
+                {
+                  "artifact": "pkg:maven/io.micrometer/micrometer-observation@1.15.4",
+                  "scope": "compile",
+                  "selectedVersion": "1.15.4",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                },
+                {
+                  "artifact": "pkg:maven/org.hdrhistogram/HdrHistogram@2.2.2",
+                  "scope": "runtime",
+                  "selectedVersion": "2.2.2",
+                  "included": true,
+                  "children": [],
+                  "boms": []
+                },
+                {
+                  "artifact": "pkg:maven/org.latencyutils/LatencyUtils@2.0.3",
+                  "scope": "runtime",
+                  "parentPom": {
+                    "artifact": "pkg:maven/org.sonatype.oss/oss-parent@7?type=pom"
+                  },
+                  "selectedVersion": "2.0.3",
+                  "included": true,
+                  "children": [],
+                  "boms": []
+                }
+              ],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/io.micrometer/micrometer-observation@1.15.4",
+              "scope": "compile",
+              "selectedVersion": "1.15.4",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/io.micrometer/micrometer-observation@1.15.4",
+          "scope": "compile",
+          "selectedVersion": "1.15.4",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/io.micrometer/micrometer-commons@1.15.4",
+              "scope": "compile",
+              "selectedVersion": "1.15.4",
+              "included": true,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.5.6",
+          "scope": "compile",
+          "selectedVersion": "3.5.6",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.19.2",
+              "scope": "runtime",
+              "parentPom": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.19.2?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.19.2?type=pom",
+                  "parent": {
+                    "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.19.3?type=pom",
+                    "parent": {
+                      "artifact": "pkg:maven/com.fasterxml/oss-parent@69?type=pom"
+                    }
+                  }
+                },
+                "boms": [
+                  {
+                    "artifact": "pkg:maven/org.junit/junit-bom@5.11.4?type=pom"
+                  }
+                ]
+              },
+              "selectedVersion": "2.19.2",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.19.2",
+              "scope": "runtime",
+              "parentPom": {
+                "artifact": "pkg:maven/com.fasterxml.jackson.module/jackson-modules-java8@2.19.2?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.19.2?type=pom",
+                  "parent": {
+                    "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.19.2?type=pom",
+                    "parent": {
+                      "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.19.3?type=pom",
+                      "parent": {
+                        "artifact": "pkg:maven/com.fasterxml/oss-parent@69?type=pom"
+                      }
+                    }
+                  },
+                  "boms": [
+                    {
+                      "artifact": "pkg:maven/org.junit/junit-bom@5.11.4?type=pom"
+                    }
+                  ]
+                }
+              },
+              "selectedVersion": "2.19.2",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.springframework.boot/spring-boot@3.5.6",
+              "scope": "compile",
+              "selectedVersion": "3.5.6",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.springframework.boot/spring-boot-actuator@3.5.6",
+              "scope": "compile",
+              "selectedVersion": "3.5.6",
+              "included": true,
+              "children": [
+                {
+                  "artifact": "pkg:maven/org.springframework.boot/spring-boot@3.5.6",
+                  "scope": "compile",
+                  "selectedVersion": "3.5.6",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                }
+              ],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.5.6",
+              "scope": "compile",
+              "selectedVersion": "3.5.6",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/org.springframework.boot/spring-boot-starter@3.5.6",
+          "scope": "compile",
+          "selectedVersion": "3.5.6",
+          "included": false,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
       "artifact": "pkg:maven/org.springframework.boot/spring-boot-starter-test@3.5.6",
       "scope": "test",
       "selectedVersion": "3.5.6",
@@ -1826,17 +2024,8 @@
               "artifact": "pkg:maven/io.micrometer/micrometer-observation@1.15.4",
               "scope": "compile",
               "selectedVersion": "1.15.4",
-              "included": true,
-              "children": [
-                {
-                  "artifact": "pkg:maven/io.micrometer/micrometer-commons@1.15.4",
-                  "scope": "compile",
-                  "selectedVersion": "1.15.4",
-                  "included": true,
-                  "children": [],
-                  "boms": []
-                }
-              ],
+              "included": false,
+              "children": [],
               "boms": []
             },
             {
@@ -11994,7 +12183,7 @@
       "version": "1.0.0",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "1fea44cd949a63483d462c41fbe950a8d84fbbef06bb3b588c771565310a735d"
+      "checksum": "881ec98b852b6919e4933cb5e0b2389d637019244ad99fdee461e6134f283a67"
     },
     "pkg:maven/com.thoughtworks.qdox/qdox@2.2.0": {
       "groupId": "com.thoughtworks.qdox",
@@ -12582,6 +12771,24 @@
       "checksumAlgorithm": "SHA-256",
       "checksum": "d9971273957d7cd695887cbc680772b75844bfcf3fa7017189171683798b9181",
       "resolved": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.4/micrometer-commons-1.15.4.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/io.micrometer/micrometer-core@1.15.4": {
+      "groupId": "io.micrometer",
+      "artifactId": "micrometer-core",
+      "version": "1.15.4",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3178b8a0c0b120ac1f4ac8e0ced97e5c7397a6a39b5e29f2dfd6daf6626382cc",
+      "resolved": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-core/1.15.4/micrometer-core-1.15.4.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/io.micrometer/micrometer-jakarta9@1.15.4": {
+      "groupId": "io.micrometer",
+      "artifactId": "micrometer-jakarta9",
+      "version": "1.15.4",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "c9a3fbb2307b179dd0289c75e6a0e8e25150e870990e41c04870c7f7d0a3a8e9",
+      "resolved": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-jakarta9/1.15.4/micrometer-jakarta9-1.15.4.jar",
       "repositoryId": "central"
     },
     "pkg:maven/io.micrometer/micrometer-observation@1.14.11": {
@@ -15622,6 +15829,15 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar",
       "repositoryId": "central"
     },
+    "pkg:maven/org.hdrhistogram/HdrHistogram@2.2.2": {
+      "groupId": "org.hdrhistogram",
+      "artifactId": "HdrHistogram",
+      "version": "2.2.2",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "22d1d4316c4ec13a68b559e98c8256d69071593731da96136640f864fa14fad8",
+      "resolved": "https://repo.maven.apache.org/maven2/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar",
+      "repositoryId": "central"
+    },
     "pkg:maven/org.hibernate.validator/hibernate-validator@8.0.3.Final": {
       "groupId": "org.hibernate.validator",
       "artifactId": "hibernate-validator",
@@ -16017,6 +16233,15 @@
       "checksumAlgorithm": "SHA-256",
       "checksum": "836069ca9e8ee3c56e48376222da291263f137bd3fd16d84fdd47efcc3f286e2",
       "resolved": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.8.2/junit-bom-5.8.2.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.latencyutils/LatencyUtils@2.0.3": {
+      "groupId": "org.latencyutils",
+      "artifactId": "LatencyUtils",
+      "version": "2.0.3",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "a32a9ffa06b2f4e01c5360f8f9df7bc5d9454a5d373cd8f361347fa5a57165ec",
+      "resolved": "https://repo.maven.apache.org/maven2/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar",
       "repositoryId": "central"
     },
     "pkg:maven/org.mockito/mockito-bom@4.11.0?type=pom": {
@@ -16449,6 +16674,24 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/springframework/batch/spring-batch-bom/5.2.3/spring-batch-bom-5.2.3.pom",
       "repositoryId": "central"
     },
+    "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.5.6": {
+      "groupId": "org.springframework.boot",
+      "artifactId": "spring-boot-actuator-autoconfigure",
+      "version": "3.5.6",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f07fe4f10e0cca896537245a13ac450792102ce03733cd19509a0acc10e20df9",
+      "resolved": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-actuator-autoconfigure/3.5.6/spring-boot-actuator-autoconfigure-3.5.6.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.springframework.boot/spring-boot-actuator@3.5.6": {
+      "groupId": "org.springframework.boot",
+      "artifactId": "spring-boot-actuator",
+      "version": "3.5.6",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b06143d365a337df5173119fe8d69424a7467b5ad4226034b7e6ed3a2b11c158",
+      "resolved": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-actuator/3.5.6/spring-boot-actuator-3.5.6.jar",
+      "repositoryId": "central"
+    },
     "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.5.6": {
       "groupId": "org.springframework.boot",
       "artifactId": "spring-boot-autoconfigure",
@@ -16503,6 +16746,15 @@
       "checksumAlgorithm": "SHA-256",
       "checksum": "aaf1192c3e216c6ebd22595617a6710ac9f4377812b9d973a646f037d5ff64c1",
       "resolved": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-maven-plugin/3.5.6/spring-boot-maven-plugin-3.5.6.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.springframework.boot/spring-boot-starter-actuator@3.5.6": {
+      "groupId": "org.springframework.boot",
+      "artifactId": "spring-boot-starter-actuator",
+      "version": "3.5.6",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b62bb449ec7845a282bcd081a94135e02177f2252e2bd33dbe46e0b97d047bd9",
+      "resolved": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-actuator/3.5.6/spring-boot-starter-actuator-3.5.6.jar",
       "repositoryId": "central"
     },
     "pkg:maven/org.springframework.boot/spring-boot-starter-json@3.5.6": {

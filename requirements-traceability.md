@@ -148,6 +148,8 @@ Run one requirement's tests with `mvn verify -Dgroups=FR-14`.
 | `GameApiErrorIT.validationLogNamesFieldButNotValue` | NFR-12 |
 | `GameApiErrorIT.expectedErrorIsLoggedWithoutStackTrace` | NFR-12 |
 | `RestErrorHandlerTest.unexpectedExceptionIsLoggedAtErrorWithStackTrace` | NFR-12 |
+| `GameApiMetricsIT.hostingAGameAddsOneToHostedCounter` | NFR-12 |
+| `GameApiMetricsIT.rejectedHostRequestDoesNotChangeHostedCounter` | NFR-12 |
 | `GameApiErrorIT.malformedJsonIsRejected` | FR-14, NFR-01 |
 | `GameApiErrorIT.emptyBodyIsRejected` | FR-14, NFR-01 |
 | `GameApiErrorIT.nonJsonContentTypeIsRejected` | FR-14, NFR-01 |
@@ -199,6 +201,6 @@ Run one requirement's tests with `mvn verify -Dgroups=FR-14`.
 | `FeatureFlagsIT.roundResultsIsOffByDefault`, `LobbyHandlerFeatureFlagTest.enabledRoundResultsFlagSendsExperimentalMessage`, `LobbyHandlerFeatureFlagTest.disabledRoundResultsFlagDoesNotSendExperimentalMessage` | Round-results feature flag – no requirement exists (`LobbyHandlerFeatureFlagTest.disabledRoundResultsFlagDoesNotSendExperimentalMessage` incidentally touches FR-09-05/FR-10-03) |
 | `FeatureFlagsIT.kickPlayerIsOffByDefault`, `LobbyHandlerKickTest.disabledKickFlagRejectsKickWithoutChangingGame`, `LobbyHandlerKickTest.nonHostCannotKickAnotherPlayer`, `LobbyHandlerKickTest.hostCannotKickUnknownPlayer`, `LobbyHandlerKickTest.hostKickRemovesTargetAndNotifiesBothSessions`, `LobbyHandlerKickTest.hostCannotKickThemself` | FR-16 kick – requirement still **Planned** |
 | `HostEndpointPerformanceIT.hostEndpointRespondsWithinPerformanceThreshold` | NFR-11 – only **Partially implemented** |
-| `GameApiErrorIT.missingStaticResourceIsQuiet404`, `RestErrorHandlerTest.unexpectedExceptionReturnsInternalWithoutLeakingMessage`, `GameApiErrorIT.validationLogNamesFieldButNotValue`, `GameApiErrorIT.expectedErrorIsLoggedWithoutStackTrace`, `RestErrorHandlerTest.unexpectedExceptionIsLoggedAtErrorWithStackTrace`, `WebSocketErrorHandlerTest.unexpectedRuntimeExceptionBecomesInternalWithoutLeakingMessage` | NFR-12 logging – only **Partially implemented** |
+| `GameApiErrorIT.missingStaticResourceIsQuiet404`, `RestErrorHandlerTest.unexpectedExceptionReturnsInternalWithoutLeakingMessage`, `GameApiErrorIT.validationLogNamesFieldButNotValue`, `GameApiErrorIT.expectedErrorIsLoggedWithoutStackTrace`, `RestErrorHandlerTest.unexpectedExceptionIsLoggedAtErrorWithStackTrace`, `WebSocketErrorHandlerTest.unexpectedRuntimeExceptionBecomesInternalWithoutLeakingMessage`, `GameApiMetricsIT.hostingAGameAddsOneToHostedCounter`, `GameApiMetricsIT.rejectedHostRequestDoesNotChangeHostedCounter` | NFR-12 observability – only **Partially implemented** |
 | `ErrorCodeTest.everyCodeMapsToAnErrorStatus`, `ErrorCodeTest.onlyServerFailuresAre5xx` | NFR-14 – only **Partially implemented** (also support FR-14) |
 | `GameControllerTest.removePlayerRejectsUnknownPlayer` | No matching requirement (closest: NFR-02, partial) |

@@ -52,7 +52,7 @@ Skip them with `mvn verify -DexcludedGroups=browser`, and skip the timing test w
 | Layer | Classes | What they check |
 | ----- | ------- | --------------- |
 | Unit (`*Test`) | `GameControllerTest`, `LobbyHandler*Test`, `errors/*Test` | Game rules, WebSocket message handling, kick, start, and topic logic, and error mapping, with mocks and no Spring context |
-| Integration (`*IT`) | `GameApiIT`, `GameApiErrorIT`, `FeatureFlagsIT` | The real HTTP API running in Spring: success paths, every error code, and feature flags |
+| Integration (`*IT`) | `GameApiIT`, `GameApiErrorIT`, `GameApiMetricsIT`, `FeatureFlagsIT` | The real HTTP API running in Spring: success paths, every error code, metrics, and feature flags |
 | Browser (`*PageIT`) | `HomePageIT`, `LobbyPageIT` | The real pages in headless Chromium through Playwright |
 | Performance | `HostEndpointPerformanceIT` | `/host` responds in under 500 ms (NFR-11) |
 
@@ -210,6 +210,16 @@ codes, with the HTTP status and message for each, is in
 ### Health check
 
 `GET /health` returns `200 {"status": "ok", "service", "games", "players"}`.
+
+### Metrics
+
+`GET /actuator/metrics/fakeartist.games.hosted` returns the number of games
+created since the server started. Rejected host requests are not counted, and
+the count resets to 0 on restart. If it stops rising when players are expected,
+hosting may be broken or the site unreachable.
+
+`GET /actuator/metrics` lists every available metric. No other Actuator
+endpoints are exposed.
 
 ## WebSocket: `/ws/lobby`
 

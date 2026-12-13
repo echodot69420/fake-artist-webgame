@@ -2,6 +2,8 @@ package com.github.echodot69420.fakeartist;
 
 import com.github.echodot69420.fakeartist.errors.ApiException;
 import com.github.echodot69420.fakeartist.errors.ErrorCode;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 
@@ -16,14 +18,19 @@ class GameService {
     private static final String CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     private final Map<String, Game> games = new ConcurrentHashMap<>();
     private final ObjectProvider<LobbyHandler> lobbyHandler;
+    private final Counter gamesHosted;
 
-    GameService(ObjectProvider<LobbyHandler> lobbyHandler) {
+    GameService(ObjectProvider<LobbyHandler> lobbyHandler, MeterRegistry metrics) {
         this.lobbyHandler = lobbyHandler;
+        this.gamesHosted = Counter.builder("fakeartist.games.hosted")
+                .description("Games successfully created since the server started")
+                .register(metrics);
     }
 
     synchronized Map<String, Object> host(HostRequest request) {
         Game game = new Game(newCode(), cleanTheme(request.theme()), cleanUsername(request.username()));
         games.put(game.code, game);
+        gamesHosted.increment();
         return game.asMap();
     }
 

@@ -3,6 +3,7 @@ package com.github.echodot69420.fakeartist;
 import java.util.List;
 import java.util.Map;
 
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,7 +24,7 @@ class GameController {
     }
 
     GameController(ObjectProvider<LobbyHandler> lobbyHandler) {
-        this(new GameService(lobbyHandler));
+        this(new GameService(lobbyHandler, new SimpleMeterRegistry()));
     }
 
     @PostMapping("/host")
